@@ -1,5 +1,5 @@
 name: release-certificates
-
+ 
 # Activation: a push of the manifest to @copilot releases the 9 Lean/SAT/certificate
 # artifacts of run 46961527988 as a GitHub Release, after checking every ZIP
 # against the sha256 and size in the manifest (jq).
