@@ -5,7 +5,7 @@ name: release-certificates
 # against the sha256 and size in the manifest (jq).
 on:
   push:
-    branches: ["@copilot"]
+    branches: @elihu3tz
     paths:
       - certificates/release-46961527988.json
       - .github/workflows/release-certificates.yml
@@ -21,12 +21,12 @@ concurrency:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: zig
     env:
       GH_TOKEN: ${{ github.token }}
       MANIFEST: certificates/release-46961527988.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v3
         with:
           sparse-checkout: certificates
           sparse-checkout-cone-mode: true
