@@ -62,11 +62,3 @@ jobs:
           cp "$MANIFEST" dl/manifest.json
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dl/*.zip dl/manifest.json --clobber
-          else
-            gh release create "$tag" dl/*.zip dl/manifest.json \
-              --target "$GITHUB_SHA" \
-              --title "Certificates — run 46961527988" \
-              --notes "9 certificates (lean-3/4, sat-lean-3/4, IsCertificate audit) from run 46961527988 on $(jq -r .commit "$MANIFEST"), each ZIP checked against manifest.json (sha256 + size)."
-          fi
-          n=$(gh release view "$tag" --json assets --jq '.assets | length')
-          echo certificates/release-46961527988.json
